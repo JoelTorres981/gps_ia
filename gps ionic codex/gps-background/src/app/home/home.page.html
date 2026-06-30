@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>GPS en segundo plano</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Rastreo GPS</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <section class="tracker">
+    <div class="status-panel">
+      <ion-badge [color]="isTracking ? 'success' : 'medium'">
+        {{ isTracking ? 'Activo' : 'Detenido' }}
+      </ion-badge>
+      <h1>Registro de ubicaciones</h1>
+      <p>{{ status }}</p>
+    </div>
+
+    <div class="actions">
+      <ion-button
+        expand="block"
+        color="success"
+        [disabled]="isTracking"
+        (click)="startTracking()"
+      >
+        <ion-icon slot="start" name="navigate-outline"></ion-icon>
+        Iniciar GPS
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        fill="outline"
+        [disabled]="!isTracking"
+        (click)="stopTracking()"
+      >
+        <ion-icon slot="start" name="stop-circle-outline"></ion-icon>
+        Detener
+      </ion-button>
+    </div>
+
+    <ion-note color="medium">
+      En Android debes conceder ubicacion precisa y permitir ubicacion "todo el tiempo" para que el registro continue al minimizar la app.
+    </ion-note>
+
+    <ion-item lines="none" class="error" *ngIf="lastError">
+      <ion-icon slot="start" name="warning-outline"></ion-icon>
+      <ion-label>
+        <h2>{{ lastError }}</h2>
+        <p>Toca ajustes si necesitas cambiar permisos.</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="openSettings()">Ajustes</ion-button>
+    </ion-item>
+
+    <div class="history-header">
+      <h2>Historial local</h2>
+      <ion-button
+        size="small"
+        fill="clear"
+        [disabled]="locations.length === 0"
+        (click)="clearHistory()"
+      >
+        Limpiar
+      </ion-button>
+    </div>
+
+    <ion-list *ngIf="locations.length > 0; else emptyState">
+      <ion-item *ngFor="let point of locations">
+        <ion-label>
+          <h3>{{ formatDate(point.gpsTime || point.recordedAt) }}</h3>
+          <p>Lat: {{ formatNumber(point.latitude) }} | Lng: {{ formatNumber(point.longitude) }}</p>
+          <p>Precision: {{ formatNumber(point.accuracy, 1) }} m | Velocidad: {{ formatNumber(point.speed, 2) }} m/s</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        <ion-icon name="location-outline"></ion-icon>
+        <p>Aun no hay ubicaciones registradas.</p>
+      </div>
+    </ng-template>
+  </section>
+</ion-content>

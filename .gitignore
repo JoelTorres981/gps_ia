@@ -1,0 +1,92 @@
+# ==============================================================================
+# GENERAL GITIGNORE - GPS_IA Workspace (Ionic & Flutter)
+# ==============================================================================
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.directory
+*.dmg
+*.pkg
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+.c9/
+*.launch
+.history/
+.angular/cache/
+.nx/cache/
+
+# Temporary / Log files
+*.log
+*.tmp
+*.temp
+log.txt
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / Web Dependencies & Build Output
+node_modules/
+bower_components/
+jspm_packages/
+web-app/dist/
+www/
+dist/
+out-tsc/
+bazel-out/
+.sourcemaps/
+.versions/
+.tmp/
+platforms/
+plugins/
+.ionic/
+connect.lock
+
+# Flutter & Dart dependencies
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+doc/api/
+app.*.symbols
+app.*.map.json
+
+# Android Specific
+.gradle/
+local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/build/
+*.apk
+*.aar
+*.ap_
+
+# iOS Specific
+**/ios/Flutter/.last_build_id
+**/Pods/
+**/*.xcworkspace
+**/*.xcodeproj
+**/DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+UserInterfaceState.xcuserstate

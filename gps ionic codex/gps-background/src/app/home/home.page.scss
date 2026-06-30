@@ -1,0 +1,73 @@
+.tracker {
+  display: grid;
+  gap: 18px;
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 20px;
+}
+
+.status-panel {
+  border: 1px solid var(--ion-color-step-150, #d7d8da);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--ion-background-color, #fff);
+}
+
+.status-panel h1 {
+  margin: 12px 0 8px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+.status-panel p,
+.empty p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ion-color-medium);
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+.error {
+  --background: rgba(var(--ion-color-warning-rgb), 0.12);
+  border-radius: 8px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+ion-list {
+  border: 1px solid var(--ion-color-step-150, #d7d8da);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 180px;
+  border: 1px dashed var(--ion-color-step-250, #c8c9cc);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.empty ion-icon {
+  color: var(--ion-color-medium);
+  font-size: 40px;
+}
